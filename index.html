@@ -10,18 +10,30 @@
   <body>
     <p>
       <strong
-        >Clicking the button will change its background-color after 1000ms</strong
+        >The button changes its background-color every
+        2000ms</strong
       >
     </p>
     <div class="buttons">
+      <input type="text" placeholder="Input something..." />
       <button id="btn">Click Me!</button>
     </div>
     <script>
-      document.getElementById("btn").addEventListener("click", () => {
-        setTimeout(() => {
+      function changeColor(isGreen) {
+        if (isGreen) {
           document.getElementById("btn").style = "background-color: #fcc";
-        }, 1000);
-      });
+        }else {
+          document.getElementById("btn").style = "background-color: #cfc";
+        }
+
+        setTimeout(() => {
+          changeColor(!isGreen);
+        }, 2000);
+      }
+
+      setTimeout(() => {
+        changeColor(true);
+      }, 2000);
     </script>
   </body>
 </html>
